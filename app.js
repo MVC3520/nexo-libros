@@ -1,19 +1,14 @@
-
-// ==========================================
 // NEXO LIBROS
 // Trabajo Práctico Integrador - JavaScript
 // Autor: Miguel Victorio Cabrera
 // TECNO 3F - 2026
-// ==========================================
 
 const $ = (id) => document.getElementById(id);
 
 // Año actualizado automáticamente
 $("year").textContent = new Date().getFullYear();
 
-// ==========================================
 // MENÚ RESPONSIVE
-// ==========================================
 
 $("menu").addEventListener("click", () => {
   const abierto = $("nav").classList.toggle("open");
@@ -32,9 +27,7 @@ document.querySelectorAll("nav a").forEach((enlace) => {
   });
 });
 
-// ==========================================
 // PORTADAS DE LOS LIBROS
-// ==========================================
 
 // Crear una portada alternativa
 function crearPortadaAlternativa() {
@@ -94,9 +87,7 @@ function crearPortada(libro) {
   return imagen;
 }
 
-// ==========================================
 // CREACIÓN DINÁMICA DE TARJETAS
-// ==========================================
 
 function crearTarjeta(libro) {
   const tarjeta = document.createElement("article");
@@ -142,9 +133,7 @@ function crearTarjeta(libro) {
   return tarjeta;
 }
 
-// ==========================================
 // CONSUMO DE LA API OPEN LIBRARY
-// ==========================================
 
 // Control de solicitudes simultáneas
 let solicitud = 0;
@@ -204,9 +193,7 @@ async function buscarLibros(consulta) {
   }
 }
 
-// ==========================================
 // FORMULARIO DE BÚSQUEDA
-// ==========================================
 
 $("busqueda").addEventListener("submit", (evento) => {
   evento.preventDefault();
@@ -225,9 +212,7 @@ $("busqueda").addEventListener("submit", (evento) => {
   }
 });
 
-// ==========================================
 // VALIDACIÓN DEL FORMULARIO DE CONTACTO
-// ==========================================
 
 const formulario = $("contactForm");
 
@@ -263,9 +248,7 @@ function mostrarValidacion(campo, idError, error) {
   return error === "";
 }
 
-// ==========================================
 // VALIDACIÓN DEL NOMBRE
-// ==========================================
 
 function validarNombre() {
   const nombre = campoNombre.value.trim();
@@ -304,9 +287,7 @@ function validarNombre() {
   );
 }
 
-// ==========================================
 // VALIDACIÓN DEL CORREO ELECTRÓNICO
-// ==========================================
 
 function validarEmail() {
   const email = campoEmail.value.trim();
@@ -341,9 +322,7 @@ function validarEmail() {
   );
 }
 
-// ==========================================
 // VALIDACIÓN DE LA RECOMENDACIÓN
-// ==========================================
 
 function validarMensaje() {
   const mensaje = campoMensaje.value.trim();
@@ -377,9 +356,7 @@ function validarMensaje() {
   );
 }
 
-// ==========================================
 // CONTADORES DE CARACTERES
-// ==========================================
 
 function actualizarContadores() {
   const cantidadNombre = campoNombre.value.length;
@@ -404,9 +381,7 @@ function actualizarContadores() {
   );
 }
 
-// ==========================================
 // VALIDACIÓN EN TIEMPO REAL
-// ==========================================
 
 // Validar el nombre mientras se escribe
 campoNombre.addEventListener("input", () => {
@@ -449,15 +424,40 @@ campoMensaje.addEventListener("input", () => {
 });
 
 // Validar al salir de cada campo
-campoNombre.addEventListener("blur", validarNombre);
+campoNombre.addEventListener("blur", () => {
+  if (
+    formularioIntentado ||
+    campoNombre.value.length > 0 ||
+    campoNombre.classList.contains("invalid") ||
+    campoNombre.classList.contains("valid")
+  ) {
+    validarNombre();
+  }
+});
 
-campoEmail.addEventListener("blur", validarEmail);
+campoEmail.addEventListener("blur", () => {
+  if (
+    formularioIntentado ||
+    campoEmail.value.length > 0 ||
+    campoEmail.classList.contains("invalid") ||
+    campoEmail.classList.contains("valid")
+  ) {
+    validarEmail();
+  }
+});
 
-campoMensaje.addEventListener("blur", validarMensaje);
+campoMensaje.addEventListener("blur", () => {
+  if (
+    formularioIntentado ||
+    campoMensaje.value.length > 0 ||
+    campoMensaje.classList.contains("invalid") ||
+    campoMensaje.classList.contains("valid")
+  ) {
+    validarMensaje();
+  }
+});
 
-// ==========================================
 // VENTANA MODAL DE CONFIRMACIÓN
-// ==========================================
 
 function mostrarModalExito(nombre) {
 
@@ -512,12 +512,13 @@ modalExito.addEventListener("click", (evento) => {
 
 // Recuperar el foco al cerrar la ventana
 modalExito.addEventListener("close", () => {
-  campoNombre.focus();
+  const botonEnviar = formulario.querySelector('button[type="submit"]');
+  if (botonEnviar) {
+    botonEnviar.focus({ preventScroll: true });
+  }
 });
 
-// ==========================================
 // RESTABLECER EL FORMULARIO
-// ==========================================
 
 function limpiarFormulario() {
 
@@ -550,9 +551,7 @@ function limpiarFormulario() {
   actualizarContadores();
 }
 
-// ==========================================
 // ENVÍO Y VALIDACIÓN FINAL DEL FORMULARIO
-// ==========================================
 
 formulario.addEventListener("submit", (evento) => {
 
@@ -598,9 +597,7 @@ formulario.addEventListener("submit", (evento) => {
   }
 });
 
-// ==========================================
 // MODO CLARO Y OSCURO
-// ==========================================
 
 const botonTema = $("themeToggle");
 
@@ -677,9 +674,7 @@ botonTema.addEventListener("click", () => {
   }
 });
 
-// ==========================================
 // MENSAJE DE BIENVENIDA POR VOZ
-// ==========================================
 
 const botonBienvenida = $("btnBienvenida");
 
@@ -793,9 +788,7 @@ if (
 
 }
 
-// ==========================================
 // INICIALIZACIÓN DE LA APLICACIÓN
-// ==========================================
 
 // Inicializar los contadores del formulario
 actualizarContadores();
@@ -804,8 +797,3 @@ actualizarContadores();
 buscarLibros(
   $("consulta").value.trim() || "Julio Cortázar"
 );
-
-// ==========================================
-// FIN DEL ARCHIVO
-// Miguel Victorio Cabrera - 2026
-// ==========================================
