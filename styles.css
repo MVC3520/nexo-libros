@@ -270,3 +270,371 @@ body.dark-mode .hero .audio-button:hover {
     transform: none;
   }
 }
+
+/* ==========================================
+   VENTANA MODAL PERSONALIZADA
+   ========================================== */
+
+dialog#modalExito {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+
+  padding: 0;
+  border: 1px solid #d5ded7;
+  border-radius: 22px;
+
+  background: #ffffff;
+  color: #173b32;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+}
+
+dialog#modalExito[open] {
+  animation: entradaModal 0.35s ease;
+}
+
+/* Oscurecer y desenfocar el fondo */
+
+dialog#modalExito::backdrop {
+  background: rgba(5, 12, 25, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+/* Contenido centrado */
+
+#modalExito .modal-content {
+  position: relative;
+  padding: 45px 30px 30px;
+  text-align: center;
+}
+
+/* Cruz de cierre */
+
+#modalExito button.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #edf2ee;
+  color: #173b32;
+
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+#modalExito button.modal-close:hover {
+  background: #dce8df;
+  transform: rotate(90deg);
+}
+
+/* Icono de confirmación */
+
+#modalExito .success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+
+  font-size: 46px;
+  font-weight: bold;
+
+  animation: entradaIcono 0.5s ease;
+}
+
+/* Identidad del sitio */
+
+#modalExito .modal-brand {
+  display: block;
+  margin-bottom: 14px;
+
+  color: #397653;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/* Título personalizado */
+
+#modalExito #modalTitulo {
+  margin: 0 0 18px;
+  font-size: 28px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Mensajes */
+
+#modalExito #modalMensaje {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+#modalExito .modal-description {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+  text-align: center;
+}
+
+/* Botón de confirmación */
+
+#modalExito button#aceptarModal {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #397653;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background 0.3s ease,
+              transform 0.3s ease;
+}
+
+#modalExito button#aceptarModal:hover {
+  background: #285b40;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   MODAL EN MODO OSCURO AZUL
+   ========================================== */
+
+body.dark-mode dialog#modalExito {
+  background: #172b46;
+  color: #e2edff;
+  border-color: #405b7c;
+
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #modalExito .modal-brand {
+  color: #93c5fd;
+}
+
+body.dark-mode #modalExito #modalTitulo {
+  color: #f1f5ff;
+}
+
+body.dark-mode #modalExito #modalMensaje,
+body.dark-mode #modalExito .modal-description {
+  color: #c3d5ed;
+}
+
+body.dark-mode #modalExito .success-icon {
+  background: #173f38;
+  color: #86efac;
+}
+
+body.dark-mode #modalExito button.modal-close {
+  background: #223c5c;
+  color: #dbeafe;
+}
+
+body.dark-mode #modalExito button.modal-close:hover {
+  background: #365579;
+}
+
+body.dark-mode #modalExito button#aceptarModal {
+  background: #2563b8;
+  color: #ffffff;
+}
+
+body.dark-mode #modalExito button#aceptarModal:hover {
+  background: #3478d4;
+}
+
+/* ==========================================
+   ANIMACIONES
+   ========================================== */
+
+@keyframes entradaModal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes entradaIcono {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 650px) {
+  #modalExito .modal-content {
+    padding: 45px 20px 25px;
+  }
+
+  #modalExito #modalTitulo {
+    font-size: 24px;
+  }
+
+  #modalExito .success-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 38px;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  dialog#modalExito[open],
+  #modalExito .success-icon {
+    animation: none;
+  }
+
+  #modalExito button {
+    transition: none;
+  }
+
+  #modalExito button:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   ESTADOS DE VALIDACIÓN DEL FORMULARIO
+   ========================================== */
+
+#contactForm .form-group {
+  margin-bottom: 20px;
+}
+
+#contactForm .field-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+#contactForm .field-error {
+  display: block;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+#contactForm .field-error:empty {
+  display: none;
+}
+
+#contactForm .character-counter {
+  margin-left: auto;
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+#contactForm .invalid {
+  border: 2px solid #dc2626;
+  background: #fff5f5;
+}
+
+#contactForm .valid {
+  border: 2px solid #27834f;
+}
+
+#contactForm .invalid:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+#contactForm .valid:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(39, 131, 79, 0.18);
+}
+
+#contactForm .counter-limit {
+  color: #b45309;
+  font-weight: bold;
+}
+
+#contactForm #respuesta {
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Validaciones en modo oscuro */
+
+body.dark-mode #contactForm .field-error,
+body.dark-mode #contactForm #respuesta {
+  color: #fca5a5;
+}
+
+body.dark-mode #contactForm .invalid {
+  border-color: #f87171;
+  background: #302438;
+}
+
+body.dark-mode #contactForm .valid {
+  border-color: #60a5fa;
+}
+
+body.dark-mode #contactForm .character-counter {
+  color: #a6bad6;
+}
+
+body.dark-mode #contactForm .counter-limit {
+  color: #fcd34d;
+}
