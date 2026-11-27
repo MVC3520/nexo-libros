@@ -144,6 +144,21 @@ Esta funcionalidad me permitió aplicar conceptos de
 manipulación del DOM, eventos, almacenamiento local
 y modificación dinámica de clases CSS.
 
+
+### Bienvenida por voz
+
+Incorporé un mensaje de bienvenida audible mediante
+la Web Speech API de JavaScript.
+
+- Síntesis de voz en español.
+- Control de reproducción y detención del audio.
+- Detección de compatibilidad del navegador.
+- Integración con los modos claro y oscuro.
+- Diseño adaptable a dispositivos móviles.
+
+Esta funcionalidad se desarrolló sin utilizar
+librerías externas ni archivos de audio adicionales.
+
 ## Estructura del proyecto
 
 ```text

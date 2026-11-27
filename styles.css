@@ -198,3 +198,75 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .book:hover, .book:hover img, header button#themeToggle:hover { transform: none; }
 }
+
+/* ==========================================
+   BOTÓN DE BIENVENIDA POR VOZ
+   ========================================== */
+
+.hero .audio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: 12px;
+  padding: 12px 20px;
+
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #d9ad70;
+  border-radius: 6px;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero .audio-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Modo oscuro */
+
+body.dark-mode .hero .audio-button {
+  color: #dbeafe;
+  border-color: #93c5fd;
+  background-color: transparent;
+}
+
+body.dark-mode .hero .audio-button:hover {
+  background-color: #28486f;
+}
+
+/* Botón deshabilitado */
+
+.audio-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 650px) {
+  .hero .audio-button {
+    display: flex;
+    width: fit-content;
+    margin-left: 0;
+    margin-top: 12px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .audio-button {
+    transition: none;
+  }
+
+  .hero .audio-button:hover {
+    transform: none;
+  }
+}

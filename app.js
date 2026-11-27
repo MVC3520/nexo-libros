@@ -280,3 +280,61 @@ botonTema.addEventListener("click", () => {
     console.warn("No se pudo guardar el tema.");
   }
 });
+
+// ==========================================
+// MENSAJE DE BIENVENIDA POR VOZ
+// ==========================================
+
+const botonBienvenida = $("btnBienvenida");
+
+function reproducirBienvenida() {
+  const voz = window.speechSynthesis;
+
+  // Detener el audio si ya se está reproduciendo
+  if (voz.speaking) {
+    voz.cancel();
+    botonBienvenida.textContent = "🔊 Escuchar bienvenida";
+    return;
+  }
+
+  const mensaje = new SpeechSynthesisUtterance(
+    "¡Bienvenido a Nexo Libros! " +
+    "Un espacio para descubrir autores, " +
+    "explorar nuevas historias y encontrar " +
+    "tu próxima lectura. ¡Disfrutá la experiencia!"
+  );
+
+  // Configuración de la voz
+  mensaje.lang = "es-AR";
+  mensaje.rate = 0.95;
+  mensaje.pitch = 1;
+  mensaje.volume = 1;
+
+  mensaje.onstart = () => {
+    botonBienvenida.textContent = "⏹ Detener audio";
+  };
+
+  mensaje.onend = () => {
+    botonBienvenida.textContent = "🔊 Escuchar bienvenida";
+  };
+
+  mensaje.onerror = () => {
+    botonBienvenida.textContent = "🔊 Escuchar bienvenida";
+  };
+
+  voz.speak(mensaje);
+}
+
+// Verificar compatibilidad del navegador
+if ("speechSynthesis" in window &&
+    "SpeechSynthesisUtterance" in window) {
+
+  botonBienvenida.addEventListener(
+    "click",
+    reproducirBienvenida
+  );
+
+} else {
+  botonBienvenida.disabled = true;
+  botonBienvenida.textContent = "Audio no disponible";
+}
