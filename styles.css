@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #f7f5ef;
+  color: #20352e;
+  font:
+    17px/1.6 system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px max(5%, calc((100% - 1100px) / 2));
+  background: #fff;
+  gap: 24px;
+}
+a {
+  color: inherit;
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+nav a,
+.brand {
+  text-decoration: none;
+}
+.brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.brand span {
+  color: #8a5a2b;
+}
+#menu {
+  display: none;
+}
+section {
+  padding: 65px max(6%, calc((100% - 1050px) / 2));
+}
+section p {
+  max-width: 750px;
+}
+.hero {
+  background: #183d35;
+  color: #fff;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.hero h1 {
+  font:
+    700 clamp(42px, 7vw, 82px)/1.05 Georgia,
+    serif;
+  margin: 20px 0;
+}
+small {
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+h2 {
+  font:
+    700 38px/1.2 Georgia,
+    serif;
+  margin: 15px 0;
+}
+button,
+.button {
+  background: #d9ad70;
+  color: #192d26;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9ca9a2;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 5px;
+}
+.search {
+  display: flex;
+  gap: 10px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+.book {
+  background: white;
+  border: 1px solid #dddcd4;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.book img,
+.cover {
+  height: 180px;
+  width: 100%;
+  object-fit: contain;
+  background: #e9e5db;
+  border-radius: 4px;
+}
+.cover {
+  display: grid;
+  place-items: center;
+}
+.book h3 {
+  line-height: 1.3;
+}
+.book p {
+  font-size: 15px;
+}
+#catalogo {
+  background: #e8eee8;
+}
+#contactForm {
+  max-width: 650px;
+}
+textarea {
+  min-height: 110px;
+}
+#contactForm button {
+  margin-top: 15px;
+}
+footer {
+  background: #183d35;
+  color: white;
+  padding: 35px 6%;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #b77827;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  header {
+    flex-wrap: wrap;
+  }
+  #menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+  nav.open {
+    display: flex;
+  }
+  section {
+    padding: 40px 6%;
+  }
+  .search {
+    flex-wrap: wrap;
+  }
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+}

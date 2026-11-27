@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Nexo Libros | Explorá nuevas lecturas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body id="inicio">
+    <header><a class="brand" href="#inicio">NEXO<span>LIBROS</span></a><button id="menu" aria-expanded="false"
+            aria-controls="nav">☰ Menú</button>
+        <nav id="nav"><a href="#inicio">Inicio</a><a href="#nosotros">Proyecto</a><a href="#catalogo">Catálogo</a><a
+                href="#contacto">Contacto</a></nav>
+    </header>
+    <main>
+        <section class="hero"><small>LECTURA · CULTURA · TECNOLOGÍA</small>
+            <h1>Tu próxima lectura<br> empieza acá.</h1>
+            <p>Explorá libros y autores de todo el mundo desde un solo lugar.</p><a class="button"
+                href="#catalogo">Explorar catálogo</a>
+        </section>
+        <section id="nosotros"><small>01 / EL PROYECTO</small>
+            <h2>Una biblioteca abierta</h2>
+            <p>Nexo Libros es un proyecto educativo que permite descubrir publicaciones a través de Open Library, un
+                catálogo abierto de libros. La búsqueda permite consultar títulos y autores sin necesidad de
+                registrarse.</p>
+        </section>
+        <section id="catalogo"><small>02 / EXPLORADOR</small>
+            <h2>Encontrá tu próximo libro</h2>
+            <form id="busqueda"><label for="consulta">Título o autor</label>
+                <div class="search"><input id="consulta" value="Julio Cortázar" required><button>Buscar</button></div>
+            </form>
+            <p id="estado" role="status"></p>
+            <div id="resultados" class="cards"></div>
+        </section>
+        <section id="contacto"><small>03 / CONTACTO</small>
+            <h2>Compartí tu recomendación</h2>
+            <form id="contactForm" novalidate><label for="nombre">Nombre</label><input id="nombre" required
+                    maxlength="100"><label for="email">Correo electrónico</label><input id="email" type="email"
+                    required><label for="mensaje">Mensaje</label><textarea id="mensaje" required
+                    maxlength="1000"></textarea><button>Validar recomendación</button>
+                <p>Formulario demostrativo: no envía datos a un servidor.</p>
+                <p id="respuesta" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer><strong>Nexo Libros</strong>
+        <p>Miguel Victorio Cabrera · TECNO 3F · <span id="year"></span></p><a href="#contacto">Contacto</a> · <a
+            href="#catalogo">Catálogo</a> · <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+</body>
+
+</html>
