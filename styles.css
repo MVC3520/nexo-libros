@@ -207,3 +207,135 @@ textarea:focus-visible {
   font-size: 14px;
   font-weight: 600;
 }
+
+/* ==========================================
+   EFECTOS VISUALES DE LAS TARJETAS
+   ========================================== */
+
+/* Estilo general de las tarjetas */
+
+.book {
+  position: relative;
+  border: 1px solid #d5ded7;
+  border-radius: 12px;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  animation: aparecerTarjeta 0.5s ease both;
+}
+
+/* Elevación y sombra al pasar el mouse */
+
+@media (hover: hover) {
+  .book:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(28, 60, 45, 0.18);
+    border-color: #56856c;
+  }
+
+  /* Zoom suave de la portada */
+
+  .book:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Transición de las imágenes */
+
+.book img {
+  transition: transform 0.3s ease;
+}
+
+/* Efecto sobre el título */
+
+.book h3 {
+  transition: color 0.3s ease;
+}
+
+.book:hover h3 {
+  color: #397653;
+}
+
+/* Estilo del enlace Ver ficha */
+
+.book a {
+  display: inline-block;
+  padding: 8px 14px;
+  margin-top: 8px;
+
+  background-color: #e4eee7;
+  color: #285b40;
+
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.book a:hover {
+  background-color: #397653;
+  color: #ffffff;
+}
+
+/* Navegación mediante teclado */
+
+.book:focus-within {
+  border-color: #56856c;
+  box-shadow: 0 0 0 3px rgba(86, 133, 108, 0.2);
+}
+
+/* Animación de entrada */
+
+@keyframes aparecerTarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición progresiva de las tarjetas */
+
+.book:nth-child(4n + 1) {
+  animation-delay: 0.05s;
+}
+
+.book:nth-child(4n + 2) {
+  animation-delay: 0.10s;
+}
+
+.book:nth-child(4n + 3) {
+  animation-delay: 0.15s;
+}
+
+.book:nth-child(4n + 4) {
+  animation-delay: 0.20s;
+}
+
+/* Accesibilidad: respetar preferencias de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .book img,
+  .book h3,
+  .book a {
+    animation: none;
+    transition: none;
+  }
+
+  .book:hover,
+  .book:hover img {
+    transform: none;
+  }
+}
