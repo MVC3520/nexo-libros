@@ -18,12 +18,15 @@ La aplicación permite explorar libros de diferentes autores mediante un buscado
 
 Mi intención fue desarrollar una aplicación sencilla, funcional e intuitiva, con una interfaz adaptable a distintos dispositivos.
 
+
 ## 🌐 Sitio web
 
-- URL prevista: https://mvc3520.github.io/nexo-libros/
-- Repositorio: https://github.com/MVC3520/nexo-libros
+El proyecto se encuentra publicado mediante GitHub Pages.
 
-La publicación mediante GitHub Pages está pendiente de confirmación.
+- **Aplicación:** https://mvc3520.github.io/nexo-libros/
+- **Repositorio:** https://github.com/MVC3520/nexo-libros
+
+La aplicación es de acceso público mediante HTTPS y no requiere instalación.
 
 ## Objetivos
 
@@ -89,11 +92,57 @@ La validación se realiza mediante JavaScript, verificando:
 
 El formulario tiene fines educativos. Los datos se validan localmente y no se envían a un servidor.
 
+
 ### Diseño responsive
 
-El sitio se adapta a computadoras, tablets y teléfonos celulares.
+La aplicación cuenta con un diseño responsive desarrollado
+mediante CSS3 y media queries, que permite adaptar la
+interfaz a diferentes tamaños de pantalla.
 
-También incorpora un menú desplegable para pantallas pequeñas, navegación interna entre secciones y un enlace para volver al inicio de la página.
+- Computadoras de escritorio y notebooks.
+- Tablets.
+- Teléfonos celulares.
+- Menú de navegación desplegable en pantallas pequeñas.
+- Distribución adaptable de las tarjetas de libros.
+- Formularios adaptados al ancho de pantalla.
+
+El objetivo es brindar una experiencia de navegación
+sencilla y cómoda desde cualquier dispositivo.
+
+
+### Efectos visuales e interactividad
+
+Para mejorar la experiencia del usuario incorporé
+transiciones y animaciones mediante CSS3.
+
+- Elevación de tarjetas mediante hover.
+- Sombras dinámicas.
+- Ampliación suave de las portadas.
+- Animación progresiva de los resultados.
+- Transiciones de colores en los enlaces.
+- Indicadores de foco para navegación mediante teclado.
+- Respeto de las preferencias de movimiento del usuario.
+
+Estos efectos se implementaron sin utilizar librerías
+externas de animación.
+
+
+### Modo claro y oscuro
+
+Incorporé un selector de tema que permite personalizar
+la apariencia de la aplicación.
+
+- Modo claro con tonalidades verdes y beige.
+- Modo oscuro con una paleta de colores azules.
+- Transiciones suaves entre ambos temas.
+- Botón de selección con iconos de sol y luna.
+- Persistencia de la preferencia mediante localStorage.
+- Compatibilidad con dispositivos móviles.
+- Atributos de accesibilidad ARIA.
+
+Esta funcionalidad me permitió aplicar conceptos de
+manipulación del DOM, eventos, almacenamiento local
+y modificación dinámica de clases CSS.
 
 ## Estructura del proyecto
 
@@ -152,11 +201,12 @@ No es necesario instalar dependencias adicionales.
 
 Se requiere conexión a Internet para consultar la API de Open Library.
 
+
 ## Publicación
 
-Para publicar el proyecto elegí GitHub Pages, utilizando la rama main y la carpeta raíz del repositorio.
+El proyecto fue publicado mediante GitHub Pages, utilizando la rama main y la carpeta raíz del repositorio.
 
-Una vez habilitada la publicación, el sitio podrá accederse mediante una dirección HTTPS.
+La aplicación se encuentra disponible en línea mediante una dirección HTTPS y puede utilizarse desde computadoras, tablets y dispositivos móviles.
 
 ## Conclusión
 

@@ -220,3 +220,63 @@ $("contactForm").addEventListener("submit", (evento) => {
 
 // Búsqueda inicial al cargar la página
 buscarLibros($("consulta").value.trim() || "Julio Cortázar");
+
+// ==========================================
+// MODO CLARO Y OSCURO
+// ==========================================
+
+const botonTema = $("themeToggle");
+
+// Aplicar el tema seleccionado
+function aplicarTema(tema) {
+  const oscuro = tema === "oscuro";
+
+  document.body.classList.toggle("dark-mode", oscuro);
+
+  botonTema.textContent = oscuro ? "☀️" : "🌙";
+
+  botonTema.setAttribute(
+    "aria-label",
+    oscuro ? "Activar modo claro" : "Activar modo oscuro"
+  );
+
+  botonTema.setAttribute(
+    "aria-pressed",
+    String(oscuro)
+  );
+
+  botonTema.title = oscuro
+    ? "Cambiar a modo claro"
+    : "Cambiar a modo oscuro";
+}
+
+// Recuperar el tema guardado
+let temaGuardado = "claro";
+
+try {
+  temaGuardado =
+    localStorage.getItem("nexoTema") || "claro";
+} catch (error) {
+  console.warn("No se pudo recuperar el tema.");
+}
+
+// Aplicar el tema al cargar la página
+aplicarTema(temaGuardado);
+
+// Evento para cambiar de tema
+botonTema.addEventListener("click", () => {
+
+  const modoOscuro =
+    document.body.classList.contains("dark-mode");
+
+  const nuevoTema = modoOscuro ? "claro" : "oscuro";
+
+  aplicarTema(nuevoTema);
+
+  // Guardar la preferencia del usuario
+  try {
+    localStorage.setItem("nexoTema", nuevoTema);
+  } catch (error) {
+    console.warn("No se pudo guardar el tema.");
+  }
+});

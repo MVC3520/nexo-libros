@@ -339,3 +339,284 @@ textarea:focus-visible {
     transform: none;
   }
 }
+
+/* ==========================================
+   MODO CLARO Y OSCURO
+   Nexo Libros - Miguel Victorio Cabrera
+   ========================================== */
+
+/* Botón de cambio de tema */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e4eee7;
+  color: #244c39;
+  border: 1px solid #c8d8cc;
+  font-size: 21px;
+  cursor: pointer;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+  background-color: #cddfd1;
+}
+
+/* Transición entre temas */
+
+body,
+header,
+section,
+footer,
+.book,
+input,
+textarea,
+button {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+/* Mantener los efectos de las tarjetas */
+
+.book {
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background-color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+/* Configuración general del modo oscuro */
+
+body.dark-mode {
+  color-scheme: dark;
+  background-color: #0b1426;
+  color: #e2edff;
+}
+
+/* Encabezado */
+
+.dark-mode header {
+  background-color: #101d32;
+  border-bottom: 1px solid #2b4261;
+}
+
+.dark-mode .brand {
+  color: #e2edff;
+}
+
+.dark-mode .brand span {
+  color: #93c5fd;
+}
+
+.dark-mode nav a {
+  color: #dbeafe;
+}
+
+.dark-mode nav a:hover {
+  color: #93c5fd;
+}
+
+/* Sección principal */
+
+.dark-mode .hero {
+  background: linear-gradient(
+    135deg,
+    #101d32,
+    #1c365b,
+    #14243c
+  );
+  color: #f0f6ff;
+}
+
+.dark-mode .hero small {
+  color: #93c5fd;
+}
+
+.dark-mode #nosotros,
+.dark-mode #contacto {
+  background-color: #0b1426;
+}
+
+/* Catálogo */
+
+.dark-mode #catalogo {
+  background-color: #14243c;
+}
+
+.dark-mode h2 {
+  color: #e2edff;
+}
+
+.dark-mode section small {
+  color: #93c5fd;
+}
+
+/* Tarjetas de libros */
+
+.dark-mode .book {
+  background-color: #1c304d;
+  border-color: #344c6c;
+  color: #e2edff;
+}
+
+.dark-mode .book h3 {
+  color: #f0f6ff;
+}
+
+.dark-mode .book p {
+  color: #b8cce5;
+}
+
+.dark-mode .book img,
+.dark-mode .book .cover {
+  background-color: #101d32;
+  color: #93c5fd;
+}
+
+@media (hover: hover) {
+  .dark-mode .book:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .dark-mode .book:hover h3 {
+    color: #93c5fd;
+  }
+}
+
+/* Enlace de las tarjetas */
+
+.dark-mode .book a {
+  background-color: #28486f;
+  color: #bfdbfe;
+}
+
+.dark-mode .book a:hover {
+  background-color: #2563b8;
+  color: #ffffff;
+}
+
+/* Formularios */
+
+.dark-mode input,
+.dark-mode textarea {
+  background-color: #101d32;
+  color: #e2edff;
+  border-color: #405b7c;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: #9eb4d0;
+}
+
+.dark-mode input:focus,
+.dark-mode textarea:focus {
+  border-color: #60a5fa;
+}
+
+/* Botones */
+
+.dark-mode button,
+.dark-mode .button {
+  background-color: #2563b8;
+  color: #ffffff;
+}
+
+.dark-mode button:hover,
+.dark-mode .button:hover {
+  background-color: #1d4f96;
+}
+
+/* Botón de cambio de tema oscuro */
+
+.dark-mode .theme-toggle {
+  background-color: #223754;
+  border-color: #405b7c;
+  color: #f9d77e;
+}
+
+.dark-mode .theme-toggle:hover {
+  background-color: #304c70;
+}
+
+/* Mensajes de estado */
+
+.dark-mode #estado,
+.dark-mode #respuesta {
+  color: #93c5fd;
+}
+
+/* Pie de página */
+
+.dark-mode footer {
+  background-color: #08111f;
+  color: #dbeafe;
+  border-top: 1px solid #2b4261;
+}
+
+.dark-mode footer a:hover {
+  color: #93c5fd;
+}
+
+/* Accesibilidad */
+
+.dark-mode a:focus-visible,
+.dark-mode button:focus-visible,
+.dark-mode input:focus-visible,
+.dark-mode textarea:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.dark-mode .book:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 650px) {
+  header {
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+/* Respetar preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  header,
+  section,
+  footer,
+  .book,
+  .book img,
+  input,
+  textarea,
+  button,
+  .theme-toggle {
+    transition: none;
+    animation: none;
+  }
+
+  .theme-toggle:hover,
+  .book:hover,
+  .book:hover img {
+    transform: none;
+  }
+}
