@@ -25,11 +25,9 @@
             <h1>Tu próxima lectura<br> empieza acá.</h1>
             <p>Explorá libros y autores de todo el mundo desde un solo lugar.</p><a class="button"
                 href="#catalogo">Explorar catálogo</a>
-<button id="btnBienvenida"
-        class="audio-button"
-        type="button">
-    🔊 Escuchar bienvenida
-</button>
+            <button id="btnBienvenida" class="audio-button" type="button">
+                🔊 Escuchar bienvenida
+            </button>
 
         </section>
         <section id="nosotros"><small>01 / EL PROYECTO</small>
@@ -48,19 +46,103 @@
         </section>
         <section id="contacto"><small>03 / CONTACTO</small>
             <h2>Compartí tu recomendación</h2>
-            <form id="contactForm" novalidate><label for="nombre">Nombre</label><input id="nombre" required
-                    maxlength="100"><label for="email">Correo electrónico</label><input id="email" type="email"
-                    required><label for="mensaje">Mensaje</label><textarea id="mensaje" required
-                    maxlength="1000"></textarea><button>Validar recomendación</button>
-                <p>Formulario demostrativo: no envía datos a un servidor.</p>
+
+            <form id="contactForm" novalidate>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre y apellido *</label>
+
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingresá tu nombre y apellido"
+                        autocomplete="name" minlength="3" maxlength="60" aria-describedby="errorNombre contadorNombre"
+                        required>
+
+                    <div class="field-info">
+                        <span class="field-error" id="errorNombre" aria-live="polite"></span>
+
+                        <span class="character-counter" id="contadorNombre">0/60</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico *</label>
+
+                    <input type="email" id="email" name="email" placeholder="nombre@correo.com" autocomplete="email"
+                        maxlength="100" aria-describedby="errorEmail" required>
+
+                    <span class="field-error" id="errorEmail" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Tu recomendación *</label>
+
+                    <textarea id="mensaje" name="mensaje" rows="5" minlength="20" maxlength="500"
+                        placeholder="Contanos qué libro recomendás y por qué..."
+                        aria-describedby="errorMensaje contadorMensaje" required></textarea>
+
+                    <div class="field-info">
+                        <span class="field-error" id="errorMensaje" aria-live="polite"></span>
+
+                        <span class="character-counter" id="contadorMensaje">0/500</span>
+                    </div>
+                </div>
+
+                <p class="form-note">
+                    * Todos los campos son obligatorios.
+                    Los datos se validan localmente.
+                </p>
+
+                <button type="submit" class="submit-button">
+                    Validar recomendación
+                </button>
+
                 <p id="respuesta" role="status"></p>
+
             </form>
+
         </section>
     </main>
     <footer><strong>Nexo Libros</strong>
         <p>Miguel Victorio Cabrera · TECNO 3F · <span id="year"></span></p><a href="#contacto">Contacto</a> · <a
             href="#catalogo">Catálogo</a> · <a href="#inicio">Volver arriba ↑</a>
     </footer>
+
+<dialog id="modalExito"
+        class="success-modal"
+        aria-labelledby="modalTitulo"
+        aria-describedby="modalMensaje">
+
+    <div class="modal-content">
+
+        <button id="cerrarModal"
+                class="modal-close"
+                type="button"
+                aria-label="Cerrar ventana">
+            &times;
+        </button>
+
+        <div class="success-icon" aria-hidden="true">
+            ✓
+        </div>
+
+        <span class="modal-brand">NEXO LIBROS</span>
+
+        <h2 id="modalTitulo">¡Muchas gracias!</h2>
+
+        <p id="modalMensaje"></p>
+
+        <p class="modal-description">
+            Gracias por compartir tu pasión por la lectura.
+            Seguí descubriendo nuevas historias con nosotros.
+        </p>
+
+        <button id="aceptarModal" type="button">
+            Continuar explorando
+        </button>
+
+    </div>
+
+</dialog>
+
 </body>
 
 </html>
